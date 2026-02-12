@@ -14,7 +14,7 @@ namespace PropiedadesNumTest
         private List<string> divisoresEsperados12;
 
         [TestInitialize]
-        public void Setup()
+        public void Inicializar()
         {
             // Inicialización común para los tests
             numValido = 12;
@@ -26,7 +26,7 @@ namespace PropiedadesNumTest
         [DataTestMethod]
         [DataRow(5, 120)]
         [DataRow(0, 1)]
-        public void Factorial_ValoresCorrectos_DevolverValorEsperado(int input, int esperado)
+        public void Factorial_ValoresCorrectos(int input, int esperado)
         {
             int resultado = Program.factorial(input);
             Assert.AreEqual(esperado, resultado);
@@ -35,7 +35,7 @@ namespace PropiedadesNumTest
         //factorial: caso incorrecto
         [TestMethod]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
-        public void Factorial_ValorNegativo_LanzaArgumentOutOfRange()
+        public void Factorial_ValorNegativo()
         {
             Program.factorial(-1);
         }
@@ -46,7 +46,7 @@ namespace PropiedadesNumTest
         [DataRow(2, true)]
         [DataRow(1, false)]
         [DataRow(9, false)]
-        public void EsPrimo_VariosCasos_ComportamientoEsperado(int input, bool esperado)
+        public void EsPrimo_VariosCasos(int input, bool esperado)
         {
             bool resultado = Program.esPrimo(input);
             if (esperado)
@@ -57,7 +57,7 @@ namespace PropiedadesNumTest
 
         //divisores: comprobar lista con CollectionAssert
         [TestMethod]
-        public void Divisores_NumeroPar_DevolverListaEsperada()
+        public void Divisores_NumeroPar()
         {
             string resultado = Program.divisores(numValido);
             // Normalizar: dividir por comas y quitar salto de linea
@@ -68,7 +68,7 @@ namespace PropiedadesNumTest
         //divisores: caso incorrecto 
         [TestMethod]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
-        public void Divisores_ValorNegativo_LanzaArgumentOutOfRange()
+        public void Divisores_ValorNegativo()
         {
             Program.divisores(-6);
         }

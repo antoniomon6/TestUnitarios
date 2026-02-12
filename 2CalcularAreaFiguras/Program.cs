@@ -3,7 +3,7 @@ using System.Threading.Channels;
 
 namespace _2CalcularAreaFiguras
 {
-    internal class Program
+    public static class Program
     {
         static void Main(string[] args)
         {
@@ -22,8 +22,8 @@ namespace _2CalcularAreaFiguras
                         do Console.Write("Introduce le lado: ");
                         while (!Double.TryParse(Console.ReadLine(), result: out lado) || lado <= 0);
 
-                        Console.WriteLine("El area del cuadrado es: {0}",  rectangulo(lado,lado));
-                       
+                        Console.WriteLine("El area del cuadrado es: {0}", rectangulo(lado, lado));
+
                         break;
                     case 2:
                         Console.Clear();
@@ -78,7 +78,7 @@ namespace _2CalcularAreaFiguras
             }
 
         }
-        
+
         public static int menu()
         {
             int opc;
@@ -91,12 +91,27 @@ namespace _2CalcularAreaFiguras
                 5.- Salir
                 """);
             do Console.Write("Opcion: ");
-            while (!Int32.TryParse(Console.ReadLine(), out opc) || opc <1||opc>5);
+            while (!Int32.TryParse(Console.ReadLine(), out opc) || opc < 1 || opc > 5);
             Console.Clear();
             return opc;
         }
-        public static double circulo(double radio) => radio * radio * Math.PI;
-        public static double rectangulo(double base_, double altura) => base_ * altura;
-        public static double triangulo(double base_, double altura) => (base_ * altura) / 2;
+        public static double circulo(double radio)
+        {
+            if (radio <= 0) throw new ArgumentOutOfRangeException(nameof(radio), "El radio debe ser mayor que 0.");
+            return radio* radio *Math.PI;
+
+        }
+        public static double rectangulo(double base_, double altura)
+        {
+            if (base_ <= 0) throw new ArgumentOutOfRangeException(nameof(base_), "La base debe ser mayor que 0.");
+            if (altura <= 0) throw new ArgumentOutOfRangeException(nameof(altura), "La altura debe ser mayor que 0.");
+            return base_ * altura;
+        }
+        public static double triangulo(double base_, double altura)
+        {
+            if (base_ <= 0) throw new ArgumentOutOfRangeException(nameof(base_), "La base debe ser mayor que 0.");
+            if (altura <= 0) throw new ArgumentOutOfRangeException(nameof(altura), "La altura debe ser mayor que 0.");
+            return (base_ * altura) / 2;
+        }
     }
 }
