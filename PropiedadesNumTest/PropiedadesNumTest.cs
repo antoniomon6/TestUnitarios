@@ -28,8 +28,8 @@ namespace PropiedadesNumTest
         [DataRow(0, 1)]
         public void Factorial_ValoresCorrectos_DevolverValorEsperado(int input, int esperado)
         {
-            int result = Program.factorial(input);
-            Assert.AreEqual(esperado, result);
+            int resultado = Program.factorial(input);
+            Assert.AreEqual(esperado, resultado);
         }
 
         //factorial: caso incorrecto
@@ -48,21 +48,21 @@ namespace PropiedadesNumTest
         [DataRow(9, false)]
         public void EsPrimo_VariosCasos_ComportamientoEsperado(int input, bool esperado)
         {
-            bool result = Program.esPrimo(input);
+            bool resultado = Program.esPrimo(input);
             if (esperado)
-                Assert.IsTrue(result);
+                Assert.IsTrue(resultado);
             else
-                Assert.IsFalse(result);
+                Assert.IsFalse(resultado);
         }
 
         //divisores: comprobar lista con CollectionAssert
         [TestMethod]
         public void Divisores_NumeroPar_DevolverListaEsperada()
         {
-            string raw = Program.divisores(numValido);
-            // Normalizar: quitar newline, dividir por comas y quitar espacios
-            var parts = raw.TrimEnd('\n').Split(',').Select(s => s.Trim()).ToList();
-            CollectionAssert.AreEqual(divisoresEsperados12, parts);
+            string resultado = Program.divisores(numValido);
+            // Normalizar: dividir por comas y quitar salto de linea
+            List<String> partes = resultado.TrimEnd('\n').Split(',').ToList();
+            CollectionAssert.AreEqual(divisoresEsperados12, partes);
         }
 
         //divisores: caso incorrecto 
