@@ -28,7 +28,7 @@ namespace UsuariosGymTest
         }
 
         //UsuarioValido: casos válidos
-        [DataTestMethod]
+        [TestMethod]
         [DataRow(16, 30.0, 1.30)]
         [DataRow(89, 30.0, 2.30)]
         [DataRow(25, 80.0, 1.75)]
@@ -46,7 +46,7 @@ namespace UsuariosGymTest
         }
 
         //UsuarioValido: casos inválidos Odio los tests :(
-        [DataTestMethod]
+        [TestMethod]
         [DataRow(15, 50.0, 1.70, "La edad debe estar dentro del rango 16-89")]   // edad < 16
         [DataRow(90, 50.0, 1.70, "La edad debe estar dentro del rango 16-89")]   // edad >= 90
         [DataRow(20, 29.9, 1.70, "El peso debe ser de al menos 30 kilos")]       // peso < 30
@@ -67,7 +67,7 @@ namespace UsuariosGymTest
         }
 
         //CalcularIMC: valores válidos
-        [DataTestMethod]
+        [TestMethod]
         [DataRow(70.0, 1.75)]
         [DataRow(80.0, 1.80)]
         public void CalcularIMC_ValoresValidos(double peso, double estatura)
@@ -82,7 +82,7 @@ namespace UsuariosGymTest
         }
 
         //CalcularIMC: peso o estatura igual a cero
-        [DataTestMethod]
+        [TestMethod]
         [ExpectedException(typeof(DivideByZeroException))]
         [DataRow(0.0, 1.75)]
         [DataRow(70.0, 0.0)]
@@ -96,7 +96,7 @@ namespace UsuariosGymTest
         }
 
         // CalcularIMC: usuario no válido
-        [DataTestMethod]
+        [TestMethod]
         [ExpectedException(typeof(InvalidOperationException))]
         [DataRow(15, 50.0, 1.70)] // edad inválida
         [DataRow(25, 25.0, 1.70)] // peso inválido (<30)

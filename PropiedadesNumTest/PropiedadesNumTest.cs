@@ -22,17 +22,29 @@ namespace PropiedadesNumTest
             divisoresEsperados12 = new List<string> { "1", "2", "3", "4", "6", "12" };
         }
 
-        //factorial: casos correctos
-        [DataTestMethod]
+        // factorial: casos pequeños y casos especiales 0 y 1
+        [TestMethod]
+        [DataRow(3, 6)]
         [DataRow(5, 120)]
         [DataRow(0, 1)]
-        public void Factorial_ValoresCorrectos(int input, int esperado)
+        [DataRow(1, 1)]
+        public void Factorial_ValoresPequeñosYEspeciales(int input, int esperado)
         {
             int resultado = Program.factorial(input);
             Assert.AreEqual(esperado, resultado);
         }
 
-        //factorial: caso incorrecto
+        // factorial: casos que provocan desbordamiento en int
+        [TestMethod]
+        [ExpectedException(typeof(OverflowException))]
+        [DataRow(13)]
+        [DataRow(14)]
+        public void Factorial_ValoresGrandes(int input)
+        {
+            Program.factorial(input);
+        }
+
+        // factorial: caso incorrecto (negativo)
         [TestMethod]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void Factorial_ValorNegativo()
@@ -40,8 +52,8 @@ namespace PropiedadesNumTest
             Program.factorial(-1);
         }
 
-        //esPrimo: varios casos
-        [DataTestMethod]
+        // esPrimo: varios casos
+        [TestMethod]
         [DataRow(7, true)]
         [DataRow(2, true)]
         [DataRow(1, false)]
@@ -55,7 +67,7 @@ namespace PropiedadesNumTest
                 Assert.IsFalse(resultado);
         }
 
-        //divisores: comprobar lista con CollectionAssert
+        //divisores: comprobar lista 
         [TestMethod]
         public void Divisores_NumeroPar()
         {

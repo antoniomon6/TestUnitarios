@@ -32,7 +32,7 @@ namespace PropiedadesNumTest
         }
 
         //circulo: casos correctos
-        [DataTestMethod]
+        [TestMethod]
         [DataRow(1.0, Math.PI)]
         [DataRow(2.0, 4.0 * Math.PI)]
         [DataRow(0.5, 0.25 * Math.PI)]
@@ -43,7 +43,7 @@ namespace PropiedadesNumTest
         }
 
         //circulo: valores no positivos
-        [DataTestMethod]
+        [TestMethod]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
         [DataRow(0.0)]
         [DataRow(-1.0)]
@@ -53,7 +53,7 @@ namespace PropiedadesNumTest
         }
 
         //rectangulo: casos correctos
-        [DataTestMethod]
+        [TestMethod]
         [DataRow(3.0, 4.0, 12.0)]
         [DataRow(2.5, 4.0, 10.0)]
         public void Rectangulo_ValoresCorrectos(double baseRect, double alturaRect, double esperado)
@@ -73,7 +73,7 @@ namespace PropiedadesNumTest
         }
 
         //rectangulo: entradas no válidas
-        [DataTestMethod]
+        [TestMethod]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
         [DataRow(0.0, 1.0)]
         [DataRow(1.0, 0.0)]
@@ -84,7 +84,7 @@ namespace PropiedadesNumTest
         }
 
         //triangulo: casos correctos
-        [DataTestMethod]
+        [TestMethod]
         [DataRow(4.0, 2.0, 4.0)]
         [DataRow(3.0, 5.0, 7.5)]
         public void Triangulo_ValoresCorrectos(double b, double h, double esperado)
@@ -94,7 +94,7 @@ namespace PropiedadesNumTest
         }
 
         //triangulo: entradas no válidas
-        [DataTestMethod]
+        [TestMethod]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
         [DataRow(0.0, 1.0)]
         [DataRow(1.0, 0.0)]

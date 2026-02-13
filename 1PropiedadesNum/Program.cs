@@ -35,7 +35,7 @@
 
                         break;
                     case "4":
-                        salir=true;
+                        salir = true;
                         break;
                     default:
                         break;
@@ -48,15 +48,20 @@
         }
         public static int factorial(int num)
         {
-            // Linea añadida para controlar negativos
-            if (num < 0) throw new ArgumentOutOfRangeException(nameof(num), "El número debe ser mayor o igual a 0.");
-            return num <= 1 ? 1 : num * factorial(num - 1);
-        } 
+
+                checked
+                {
+                    // Linea añadida para controlar negativos
+                    if (num < 0) throw new ArgumentOutOfRangeException(nameof(num), "El número debe ser mayor o igual a 0.");
+                    return num <= 1 ? 1 : num * factorial(num - 1);
+                }
+
+        }
 
         public static bool esPrimo(int num)
         {
-            
-            bool primo = (num > 1 && num % 2 != 0) || num==2;
+
+            bool primo = (num > 1 && num % 2 != 0) || num == 2;
             Console.WriteLine(primo);
             for (int i = 3; i <= Math.Sqrt(num) && primo; i += 2)
                 primo = num % i != 0;

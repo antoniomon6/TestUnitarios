@@ -52,7 +52,7 @@ namespace _2CalcularAreaFiguras
                         break;
                     case 4:
                         Console.Clear();
-                        Console.WriteLine("--------Area de un Rectangulo--------");
+                        Console.WriteLine("--------Area de un Triangulo--------");
 
                         double baseT, alturaT;
 
